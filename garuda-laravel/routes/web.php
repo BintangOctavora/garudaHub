@@ -11,6 +11,9 @@ Route::get('/', [ProjectController::class, 'index'])->name('projects.index');
 Route::middleware(['auth', 'role:client'])->group(function () {
     Route::get('/projects/create', [ProjectController::class, 'create'])->name('projects.create');
     Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
+    Route::post('/projects/{project}/bids/{bid}/pick', [BidController::class, 'pick'])
+        ->scopeBindings()
+        ->name('bids.pick');
     Route::post('/projects/{project}/bids', [BidController::class, 'store'])
     ->middleware(['auth', 'role:developer'])
     ->name('bids.store');
