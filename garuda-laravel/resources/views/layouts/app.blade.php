@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Proyek') - Garuda-Hub</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body>
+<header>
+    <div class="in">
+        <a class="brand" href="{{ route('projects.index') }}">Garuda-Hub</a>
+        <nav aria-label="Navigasi utama">
+            <a href="{{ route('projects.index') }}">Proyek</a>
+        </nav>
+    </div>
+</header>
+ 
+<main>
+    @if (session('ok'))
+        <p class="flash ok" role="status">{{ session('ok') }}</p>
+    @endif
+    @if (session('err'))
+        <p class="flash err" role="alert">{{ session('err') }}</p>
+    @endif
+ 
+    @yield('content')
+</main>
+ 
+<footer>
+    <p>Garuda-Hub - aplikasi pembelajaran. Hanya data dummy.</p>
+</footer>
+</body>
+</html>
+ 
