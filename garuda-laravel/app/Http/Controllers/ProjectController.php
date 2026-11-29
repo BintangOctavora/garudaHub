@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreProjectRequest;
+use App\Models\Category;
 use App\Models\Project;
 use Illuminate\Http\Request;
 
@@ -25,15 +27,31 @@ class ProjectController extends Controller
         return view('projects.index', compact('projects', 'cari'));
     }
 
-        public function show(Project $project)
-        {
-            $project->load([
-                'client',
-                'category',
-                'winningBid.developer',
-                'bids' => fn ($q) => $q->with('developer')->orderBy('price'),
-            ]);
+    public function show(Project $project)
+    {
+        $project->load([
+            'client',
+            'category',
+            'winningBid.developer',
+            'bids' => fn ($q) => $q->with('developer')->orderBy('price'),
+        ]);
 
-            return view('projects.show', compact('project'));
-        }
+        return view('projects.show', compact('project'));
+    }
+
+    
+    public function create()
+    {
+        $categories = Category::orderBy('name')->get();
+
+        return view('projects.create', compact('categories'));
+    }
+
+    public function store(StoreProjectRequest $request)
+    {
+        $project = $request->user()->projects()->create($request->validated());
+
+        return redirect()->route('projects.show', $project)
+            ->with('ok', 'Proyek berhasil dipasang.');
+    }
 }
