@@ -23,7 +23,7 @@ Klien memasang proyek, developer mengajukan penawaran (bid), lalu klien memilih 
 
 1. Clone repo dan pindah ke branch `refactor/laravel`:
    ```
-   git clone https://github.com/ayeen1/garudaHub.git
+   git clone https://github.com/BintangOctavora/garudaHub.git
    cd garudaHub
    git checkout refactor/laravel
    cd garuda-laravel
@@ -58,9 +58,9 @@ Untuk mengembalikan data ke kondisi awal: `php artisan migrate:fresh --seed`.
 
 | Peran | Email | Password |
 |---|---|---|
-| Admin | admin@example.com | admin123 |
-| Klien | budi@example.com, siti@example.com, agus@example.com | klien123 |
-| Developer | dewi@example.com, eko@example.com, fitri@example.com, gilang@example.com | dev123 |
+| Admin | admin@garudahub.test | admin123 |
+| Klien | raka.pratama@mail.test, nadia.kusuma@mail.test, dimas.saputra@mail.test | klien123 |
+| Developer | ayu.maharani@mail.test, fajar.nugroho@mail.test, tari.wulandari@mail.test, bagas.f@mail.test | dev123 |
 
 > Hanya data dummy untuk pembelajaran. Jangan dipakai di server publik.
 
