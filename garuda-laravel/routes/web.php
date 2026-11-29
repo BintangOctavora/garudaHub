@@ -1,11 +1,17 @@
 <?php
 
+
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BidController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
+
 Route::get('/', [ProjectController::class, 'index'])->name('projects.index');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 
 // ← baru: khusus klien yang sudah login
 Route::middleware(['auth', 'role:client'])->group(function () {
