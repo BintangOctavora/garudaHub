@@ -40,7 +40,7 @@
             @forelse ($projects as $p)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    <td>{{ $p->title }}</td>
+                    <td><a href="{{ route('projects.show', $p) }}">{{ $p->title }}</a></td>
                     <td>{{ $p->category->name }}</td>
                     <td>{{ $p->client->name }}</td>
                     <td>{{ number_format($p->budget_min, 0, ',', '.') }} – {{ number_format($p->budget_max, 0, ',', '.') }}</td>
