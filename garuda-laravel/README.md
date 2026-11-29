@@ -1,3 +1,6 @@
+Nama: Bintang Ramadhani Octavora
+NIM : 252410102066
+
 # Garuda-Hub (versi Laravel)
 
 Refactor aplikasi lelang proyek IT **Garuda-Hub** dari PHP native satu file (`src/index.php`) menjadi aplikasi **Laravel** dengan pola **MVC** dan **Eloquent ORM**.
