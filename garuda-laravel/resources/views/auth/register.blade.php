@@ -23,7 +23,7 @@
             <p class="flash err" role="alert">{{ $message }}</p>
         @enderror
  
-        <label for="password">Password <span class="muted">(minimal 8 karakter)</span></label>
+        <label for="password">Password <span class="muted">(minimal 8 karakter, ada huruf dan angka)</span></label>
         <input type="password" id="password" name="password"
                minlength="8" autocomplete="new-password" required>
         @error('password')
