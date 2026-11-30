@@ -22,9 +22,6 @@
                 @else
                     <a href="{{ route('dashboard') }}">Dasbor</a>
                 @endif
-                @if (auth()->user()->role !== 'admin')
-                    <a href="{{ route('dashboard') }}">Dasbor</a>
-                @endif
                 <span>{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
                 <form class="inline" method="POST" action="{{ route('logout') }}">
                     @csrf
