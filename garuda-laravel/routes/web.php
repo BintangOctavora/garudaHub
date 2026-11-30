@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\AdminController;   // ← baru
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BidController;
 use App\Http\Controllers\DashboardController;
@@ -30,7 +30,7 @@ Route::post('/projects/{project}/bids', [BidController::class, 'store'])
     ->middleware(['auth', 'role:developer'])
     ->name('bids.store');
 
-// ← baru: grup khusus admin, semua URL diawali /admin dan nama route diawali admin.
+// grup khusus admin, semua URL diawali /admin dan nama route diawali admin.
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
     Route::patch('/users/{user}/role', [AdminController::class, 'updateRole'])->name('users.role');
@@ -41,9 +41,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 // khusus tamu
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1'); // maks 5 percobaan login per menit (anti brute force)
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/register', [AuthController::class, 'register'])
+        ->middleware('throttle:5,1'); // maks 5 pendaftaran per menit (anti spam akun)
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])
