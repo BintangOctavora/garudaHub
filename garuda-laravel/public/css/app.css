@@ -180,4 +180,7 @@ input[type="radio"] {
     width: auto;
     margin: 0;
 }
- 
+
+.deskripsi {
+    white-space: pre-line;
+}
