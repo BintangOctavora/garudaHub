@@ -22,12 +22,14 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
+        // 252410102066 | Auth::attempt cari user lewat query binding, lalu cocokkan password dengan hash bcrypt
         if (! Auth::attempt($data)) {
             return back()
                 ->withErrors(['email' => 'Email atau password salah.'])
                 ->onlyInput('email');
         }
 
+        // ganti ID session setelah login, mencegah session fixation
         $request->session()->regenerate();
 
         return redirect()->intended(route('projects.index'))
